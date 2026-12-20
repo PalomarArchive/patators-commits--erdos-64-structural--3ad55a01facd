@@ -1,0 +1,213 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem #64 (Power-of-Two Cycles): Bipartite Minimal-Counterexample Connectivity, L_2 Matching Injection, and Two-Attachment Gadget Equivalence"
+  description: >-
+    Machine-checked Lean 4 proofs (Mathlib v4.37.0, zero sorry, zero native_decide)
+    establishing seven structural theorems on Erdős Problem #64 (the Erdős–Gyárfás
+    power-of-two cycle conjecture, asking whether every finite simple graph of minimum
+    degree at least 3 contains a simple cycle of length 2^k for some k >= 2):
+    (1) resolves in the affirmative the open conjecture of Ducoffe and Dumitru
+    (arXiv:2609.28594, Section 6, September 2026) that every minimal finite bipartite
+    counterexample to the Erdős–Gyárfás conjecture is 2-edge-connected (connected and
+    bridgeless), requiring only order-minimality via a 1-clique-sum duplication argument
+    that preserves 2-colorability and creates no new cycles;
+    (2) proves the bipartite analog of Ducoffe and Dumitru's Corollary 2.4 (whose
+    edge-contraction proof does not preserve bipartiteness): every minimal-order finite
+    bipartite counterexample of even order is 2-vertex-connected (biconnected);
+    (3) proves the L_2-internal matching injection bound for lexicographically
+    (|V|, |E|)-minimal counterexamples: on the set L_2 of degree-3 vertices having two
+    neighbors of degree at least 4, the induced subgraph G[L_2] has maximum degree at
+    most 1 and at most #{z | deg(z) = 4} edges;
+    (4) proves via cyclic m-ring gadget closure in dyadic intervals (2^t, 2^(t+1)) that
+    if the cubic Erdős–Gyárfás conjecture holds, then every finite cubic two-attachment
+    gadget (H, p, q) without internal power-of-two cycles satisfies the strict path-length
+    bound max S_H(p, q) >= 2 * min S_H(p, q) + 1 (sharpening the conjecture of Garcia,
+    arXiv:2609.04686, Section 6, September 2026);
+    (5)–(6) establishes full logical equivalence between the unrestricted Erdős–Gyárfás
+    conjecture (minDegree >= 3) and both the non-strict (max S >= 2 * min S) and strict
+    (max S >= 2 * min S + 1) generalized two-attachment gadget conjectures (with attachment
+    degrees 2 and internal degrees >= 3); and
+    (7) proves unconditionally that every finite 2-vertex-connected two-attachment gadget
+    with adjacent attachments (min S = 1) has a simple p-q path of length at least 3.
+    The unrestricted Erdős–Gyárfás conjecture itself remains open.
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C38", "05C40", "05C35"]
+
+sources:
+  - title: "Structural Connectivity, L_2 Matching Injection, and Two-Attachment Gadget Equivalence for Erdős Problem #64"
+    authors:
+      - "Aleksei Voskresenskii"
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      Original mathematical results and Lean 4 formalizations first presented and
+      machine-verified in this repository. Literature and prior-art check performed on
+      2026-12-20 across erdosproblems.com/64 (including proof claims forum),
+      google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/64.lean, commit
+      9c07ad104a66d835e6318480010d5c17f940adec), Palomar Registry (which indexes
+      PALOMAR-2026-11-28-000017 and PALOMAR-2026-12-15-000055 for diameter <= 3 variants),
+      and September–November 2026 arXiv preprints on Erdős–Gyárfás (Carr arXiv:2605.22844,
+      Tranquilli arXiv:2608.02675, Garcia arXiv:2609.04686, Ducoffe & Dumitru
+      arXiv:2609.28594). Ducoffe & Dumitru explicitly posed 2-edge-connectivity of minimal
+      bipartite counterexamples as an open conjecture in Section 6 of arXiv:2609.28594, and
+      Garcia explicitly posed max S >= 2 * min S for two-attachment gadgets as an open
+      conjecture in Section 6 of arXiv:2609.04686.
+    license: "Apache-2.0"
+  - title: "Towards a more structured search for Erdős-Gyárfás counter-examples"
+    authors:
+      - "Guillaume Ducoffe"
+      - "Bogdan Dumitru"
+    id: "https://arxiv.org/abs/2609.28594"
+    type: "paper"
+    location: "arXiv:2609.28594 (September 2026)"
+    relationship: "background"
+    note: >-
+      Posed the open conjecture in Section 6 that every minimal bipartite counterexample is
+      2-edge-connected (having proved only the single-bridge dichotomy in Theorem 2.5), proved
+      even-order biconnectivity for general minimal counterexamples via edge contractions in
+      Corollary 2.4, and introduced the L_0 / L_1 / L_2 / H degree partition in Section 3.1.
+  - title: "Small graphs without power-of-two cycles: a lower bound of 24, a correction to a construction of Exoo, and explicit bounds for f(k)"
+    authors:
+      - "Daniel Garcia"
+    id: "https://arxiv.org/abs/2609.04686"
+    type: "paper"
+    location: "arXiv:2609.04686 (September 2026)"
+    relationship: "background"
+    note: >-
+      Introduced the window calculus for vertex- and edge-replacement gadgets and posed the
+      open conjecture in Section 6 that every two-attachment gadget without internal
+      power-of-two cycles satisfies max S >= 2 * min S.
+  - title: "Some old and new problems in various branches of combinatorics"
+    authors:
+      - "Paul Erdős"
+    contributors:
+      - name: "András Gyárfás"
+        role: "problem-proposer"
+    id: "https://doi.org/10.1016/S0012-365X(96)00374-4"
+    type: "paper"
+    location: "Discrete Mathematics 165/166 (1997), 227–231"
+    relationship: "background"
+    note: "Original publication posing the Erdős–Gyárfás power-of-two cycle conjecture."
+  - title: "Erdős Problem #64"
+    contributors:
+      - name: "Thomas Bloom"
+        role: "editor"
+    id: "https://www.erdosproblems.com/64"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/64"
+    relationship: "background"
+    note: "Problem page and discussion thread tracking Erdős Problem #64."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/9c07ad104a66d835e6318480010d5c17f940adec/FormalConjectures/ErdosProblems/64.lean"
+    relationship: "builds-on"
+    note: >-
+      Aligns namespace (Erdos64), theorem naming (erdos_64.variants.*), and Mathlib
+      SimpleGraph predicates (minDegree, Walk.IsCycle, length = 2 ^ k) directly with
+      Google DeepMind's FormalConjectures/ErdosProblems/64.lean.
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-28-000017"
+    relationship: "independent"
+    note: >-
+      Earlier formalization of Temeller's metric partial result (minDegree >= 4, ediam <= 3);
+      disjoint from the minimal-counterexample connectivity, L_2 density, and two-attachment
+      gadget results proved here.
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-15-000055"
+    relationship: "independent"
+    note: >-
+      Earlier formalization by Bethencourt of the sharp diameter-3 metric result
+      (minDegree >= 3, ediam <= 3 => C_4 or C_8); disjoint from the structural results here.
+
+status:
+  scope: >-
+    Proves all seven structural theorems stated in Challenge.lean in Lean 4.37.0 against
+    Mathlib v4.37.0 using zero sorry, zero native_decide, and only standard Lean axioms
+    [propext, Classical.choice, Quot.sound]. The unrestricted Erdős–Gyárfás conjecture
+    (erdos_64) remains open.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Carbon"
+        - "Claude Opus 5.5"
+        - "Claude Sonnet 5.5"
+        - "GPT-6-Astra"
+      framework: "Antigravity multi-agent mathematical research roundtable + Lean 4.37.0"
+      tool_setup: >-
+        Human-directed mathematical discovery and Lean 4 formalization workflow running
+        locally on Windows (Lean 4.37.0 / Mathlib v4.37.0): candidate conjectures and proof
+        sketches falsified with Python graph/cycle scripts, followed by pure deductive Lean 4
+        formalization with zero sorry and zero native_decide, audited locally via lake build
+        and #print axioms.
+      cost:
+        wall_time: "~3 hours"
+        spend_usd: "not tracked"
+        hardware: "local Windows workstation"
+      prompting_notes: >-
+        Directed and reviewed by Aleksei Voskresenskii across adversarial multi-model
+        verification rounds prior to Lean 4 kernel formalization.
+  spend_usd: "not tracked"
+
+fidelity:
+  divergences: "none known"
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Aleksei Voskresenskii"
+  notes: >-
+    Challenge.lean imports only Mathlib SimpleGraph modules and defines zero custom types or
+    predicates, stating all seven theorems directly in terms of Mathlib's SimpleGraph.IsBipartite,
+    SimpleGraph.minDegree, SimpleGraph.Connected, SimpleGraph.IsBridge, SimpleGraph.induce,
+    SimpleGraph.IsRegularOfDegree, SimpleGraph.Walk.IsCycle, and SimpleGraph.Walk.IsPath.
+    Verified with lake build and #print axioms to depend only on [propext, Classical.choice,
+    Quot.sound].
+
+alignment:
+  namespace: "Erdos64"
+  statements:
+    - source: "Resolution of Ducoffe–Dumitru bipartite 2-edge-connectivity conjecture (arXiv:2609.28594, Sec. 6)"
+      lean: "Erdos64.erdos_64.variants.bipartite_min_counterexample_connected_and_bridgeless"
+      module: "Solution"
+      status: "proved"
+    - source: "2-vertex-connectivity of even-order minimal bipartite counterexamples (bipartite analog of Ducoffe–Dumitru Cor. 2.4)"
+      lean: "Erdos64.erdos_64.variants.bipartite_min_counterexample_even_biconnected"
+      module: "Solution"
+      status: "proved"
+    - source: "L_2-internal matching and injection into degree-4 vertices in minimal counterexamples"
+      lean: "Erdos64.erdos_64.variants.min_counterexample_l2_internal_matching_injection"
+      module: "Solution"
+      status: "proved"
+    - source: "Strict max S >= 2 * min S + 1 bound for cubic two-attachment gadgets assuming cubic Erdős–Gyárfás (Garcia arXiv:2609.04686, Sec. 6)"
+      lean: "Erdos64.erdos_64.variants.garcia_cubic_two_attachment_strict_of_cubic_erdos_64"
+      module: "Solution"
+      status: "proved"
+    - source: "Logical equivalence of Erdős #64 with Garcia's non-strict generalized two-attachment conjecture"
+      lean: "Erdos64.erdos_64.variants.iff_garcia_general_two_attachment"
+      module: "Solution"
+      status: "proved"
+    - source: "Logical equivalence of Erdős #64 with Garcia's strict generalized two-attachment conjecture"
+      lean: "Erdos64.erdos_64.variants.iff_garcia_general_two_attachment_strict"
+      module: "Solution"
+      status: "proved"
+    - source: "Unconditional max S >= 3 bound for 2-vertex-connected two-attachment gadgets with adjacent attachments (min S = 1)"
+      lean: "Erdos64.erdos_64.variants.biconnected_two_attachment_adj_max_path_ge_three"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib4 community, Lean FRO, Google DeepMind Formal Conjectures authors, Thomas Bloom
+  (erdosproblems.com), Guillaume Ducoffe, Bogdan Dumitru, Daniel Garcia, Geoffrey Exoo,
+  Paul Erdős, and András Gyárfás.

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos64.erdos_64.variants.bipartite_min_counterexample_connected_and_bridgeless",
+    "Erdos64.erdos_64.variants.bipartite_min_counterexample_even_biconnected",
+    "Erdos64.erdos_64.variants.min_counterexample_l2_internal_matching_injection",
+    "Erdos64.erdos_64.variants.garcia_cubic_two_attachment_strict_of_cubic_erdos_64",
+    "Erdos64.erdos_64.variants.iff_garcia_general_two_attachment",
+    "Erdos64.erdos_64.variants.iff_garcia_general_two_attachment_strict",
+    "Erdos64.erdos_64.variants.biconnected_two_attachment_adj_max_path_ge_three"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

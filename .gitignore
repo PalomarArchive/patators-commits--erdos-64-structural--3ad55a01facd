@@ -1,0 +1,11 @@
+/.lake
+*.olean
+*.ilean
+*.trace
+*.a
+*.bc
+*.dll
+*.dylib
+*.o
+*.obj
+*.so
